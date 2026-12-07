@@ -644,6 +644,9 @@ rm -f "$SERVER_LOGFILE" "$SERVER_TOKENFILE"
 echo "$SERVER_CONNECTION_TOKEN" > "$SERVER_TOKENFILE"
 chmod 600 "$SERVER_TOKENFILE"
 
+# remote workspaces may set LD_LIBRARY_PATH globally amd disturb search path
+unset LD_LIBRARY_PATH
+
 "$SERVER_SCRIPT" --start-server --host=127.0.0.1 --port=0 \
     --connection-token-file "$SERVER_TOKENFILE" \
     --telemetry-level off \
