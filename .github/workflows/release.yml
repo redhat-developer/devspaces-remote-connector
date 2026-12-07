@@ -5,6 +5,10 @@ on:
     - cron: "0 8 * * *"
   workflow_dispatch:
     inputs:
+      targetRef:
+        description: 'Branch or tag to checkout (leave empty for default)'
+        required: false
+        type: string
       publishToOVSX:
         description: "Publish to OpenVSX Registry ?"
         required: true
@@ -30,6 +34,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: "redhat-developer/devspaces-remote-connector"
+          ref: ${{ inputs.targetRef }}
           fetch-depth: 2
           path: devspaces-remote-connector
       - run: |
@@ -50,6 +55,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: redhat-developer/devspaces-remote-connector
+          ref: ${{ inputs.targetRef }}
           path: devspaces-remote-connector
       - name: Set Up NodeJS
         uses: actions/setup-node@v5
@@ -124,6 +130,9 @@ jobs:
     steps:
       - name: Check Out Dev Spaces Remote SSH
         uses: actions/checkout@v5
+        with:
+          repository: "redhat-developer/devspaces-remote-connector"
+          ref: ${{ inputs.targetRef }}
       - name: Set Up NodeJS
         uses: actions/setup-node@v5
         with:
